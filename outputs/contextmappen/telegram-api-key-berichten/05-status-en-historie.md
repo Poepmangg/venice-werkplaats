@@ -1,4 +1,4 @@
-# Telegram: statusmoment 26 november 2026, 12:30
+# Telegram: statusmoment 26 november 2026, 17:50
 
 Dit is een gedateerde momentopname, geen live vrijgave. Controleer altijd de actuele campagne- en batchstatus vóór een nieuwe actie.
 
@@ -6,7 +6,13 @@ Dit is een gedateerde momentopname, geen live vrijgave. Controleer altijd de act
 
 Tien berichten bevestigd verstuurd op 25 november: @only10u, @MomoApiKey en @mikizhu vanaf Tegridy; @nodexi88, @jaohuiai en @Triumph1701 vanaf James Xx; @Ding_DingCat, @metarouters9981, @medanthomas en @Gengxiai vanaf Pieter Post. Elk account haalt ongeveer vier berichten en valt dan met `PeerFloodError` dicht: Tegridy 15:05 en 16:05, James X 15:06 en 16:06, James Xx 15:10 en 16:07, Pieter Post 16:44.
 
-De gedeelde uitvoering staat stil met `blocked`. Alle vier de accounts staan in `limited_accounts`. De cooldown staat op 14400 s (4 uur). Na de laatste beperking op 26 november om 09:06 tot 09:32 valt James X vrij om 13:06, Tegridy 13:16, Pieter Post 13:20 en James Xx 13:32. De wachtlus draait 480 x 30 s en pakt het eerst vrije account; de cron `*/30` blijft daarnaast lopen.
+Er zijn vandaag 14 berichten verzonden: 3 vanaf Tegridy, 8 vanaf James X en James Xx samen, 3 vanaf Pieter Post. De laatste geslaagde verzending is 13:07:14 naar @abingyyds (James X, `message_id` 1706). Om 13:09:13 viel James X dicht met `PeerFloodError` en sloot de ronde met "alle accounts beperkt".
+
+De laptop ging daarna in slaapstand; tussen 13:09 en 17:28 staat er niets in `ronde.log`. Na het ontwaken zijn om 17:28 tot 17:33 alle vier de accounts opnieuw geprobeerd en alle vier vielen ze direct dicht, ondanks de rust van ruim vier uur. Daarom staat de uitvoering nu stil met `blocked` en rust alles tot **27 november 08:00**.
+
+## Gewijzigd beleid na deze dag
+
+De vaste cooldown van vier uur was te kort: elk account valt na een paar berichten dicht en een lange stilte hielp niet. De rust loopt nu per account op bij herhaald `PeerFloodError`: 4, 8, 16 en daarna 24 uur (`RUSTTRAP` in `campagne_verzenden.py`). Een geslaagde verzending zet de teller van dat account terug. Vallen in één ronde alle accounts dicht, dan sluit de dag met `rust_tot` en probeert de cron niet elke 30 minuten opnieuw tot 08:00. De grens van 20 per dag blijft staan; vandaag is het bij 14 gebleven.
 
 Er zijn 49 bevestigde bronverzendingen in totaal, waarvan 10 op deze AWS-tekstfamilie; 418 bronregels staan nog open, 180 uitgesloten, 48 overgeslagen, 2 definitief geweigerd. Het historische totaal is niet het aantal AWS-berichten.
 
@@ -24,8 +30,9 @@ De teksten zijn op 25 november in drie stappen teruggebracht: van 300 naar 119, 
 
 ## Openstaand werk
 
+- De werkplek is sinds 26 november 12:50 bereikbaar via een openbare https-tunnel met eigen wachtwoord, als gebruikersdienst `south-farm-tunnel.service`. De naam wisselt bij een herstart en staat in `tunnel-url.txt`. Dit is geen 24/7: slaapt de laptop, dan is de link weg.
 - @Estoken en @ualmo staan in een aparte handmatige wachtrij (`handmatig-berichten.json`). Hun oorspronkelijke bericht is de Azure-tekst en valt dus buiten de automatische antwoordflow, maar ze wachten wel op antwoord; de teksten zijn herschreven naar de AWS-aanbieding.
-- Vanaf 13:06 pakt de cron `*/30` het eerst vrije account en verstuurt de nieuwe Engelse opener. Bij herhaald `PeerFloodError` na 13:30 gaat de cooldown naar 8 uur of stopt de dag.
+- De cron `*/30` blijft lopen maar doet niets tot 27 november 08:00; dan pakt hij het eerst vrije account en verstuurt de nieuwe Engelse opener. Bij herhaald `PeerFloodError` loopt de rusttrap verder op en sluit de dag opnieuw zodra alles dichtvalt.
 - De specpagina `outputs/agentplatform/static/index.html` toont de limieten per model sinds 26 november 12:00; de eerdere TODO daarover is afgerond.
 - De `Dockerfile` kopieerde vijf modules niet mee, waardoor `import app` in de container stukliep. Alle benodigde modules staan er nu in, de image bouwt en `import app` slaagt. Publiceren op een cloudserver is nog niet gedaan: er is geen git-repository en geen Render-account of token, `autoDeployTrigger` staat op `off`.
 
