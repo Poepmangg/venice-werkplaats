@@ -598,7 +598,7 @@ class Handler(BaseHTTPRequestHandler):
         if p.path in ['/', '/app.js', '/style.css','/mascots.svg']:
             f = ROOT / 'static' / {'/':'index.html', '/app.js':'app.js', '/style.css':'style.css','/mascots.svg':'mascots.svg'}[p.path]
             return self.send(200, f.read_bytes(), {'/':'text/html','/app.js':'application/javascript','/style.css':'text/css','/mascots.svg':'image/svg+xml'}[p.path])
-        if p.path == '/api/session': return self.send(200, {'authenticated': self.auth(), 'local': self.server.dev})
+        if p.path == '/api/session': return self.send(200, {'authenticated': self.auth(), 'local': self.server.dev, 'hosted': os.environ.get('PLATFORM_CONTAINER')=='1'})
         if not self.auth(): return self.send(401, {'error': 'Log eerst in'})
         s = self.server.store
         if p.path == '/api/telegram':
