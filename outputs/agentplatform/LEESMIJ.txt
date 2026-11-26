@@ -97,6 +97,10 @@ Voor de volledige farm met tijdelijke codecomputers is een eigen Docker-host of
 een afzonderlijke uitvoeringsserver nodig. Het bestaande Render-bestand is alleen
 bruikbaar voor de centrale webwerkplek; het levert daar geen Docker-computers bij.
 Een concrete cloudserver is nog niet aangemaakt en er is niets betaald.
+De `Dockerfile` is wel compleet: alle modules worden meegekopieerd, de image
+bouwt en `import app` plus de healthcheck slagen in de container. Publiceren
+strandt op ontbrekende toegang: geen git-remote, geen Render-account of token en
+`autoDeployTrigger` staat op `off`.
 Voor productie zijn HTTPS, een uniek PLATFORM_PASSWORD, permanente gegevensopslag
 met externe back-ups en een praktijktest van de volledige keten nog nodig.
 BrowserOS Neo is lokaal aangesloten zoals hieronder beschreven. Andere externe
