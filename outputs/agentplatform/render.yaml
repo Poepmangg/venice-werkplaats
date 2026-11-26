@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: venice-werkplaats
+    runtime: docker
+    region: frankfurt
+    plan: 1c-2g
+    numInstances: 1
+    healthCheckPath: /health
+    maxShutdownDelaySeconds: 60
+    autoDeployTrigger: 'off'
+    disk:
+      name: werkplaats-data
+      mountPath: /data
+      sizeGB: 10
+    envVars:
+      - key: VENICE_API_KEY
+        sync: false
+      - key: PLATFORM_PASSWORD
+        sync: false
+      - key: PLATFORM_DATA
+        value: /data
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000

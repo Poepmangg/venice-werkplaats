@@ -1,0 +1,1 @@
+兄弟，出 AWS Bedrock 的 Claude 密钥，Fable 5.2 / Mythos 5.2，跑 agent 和长推理很稳，prompt caching 也便宜。要量的话有 Opus 5.5 / Sonnet 5.5。有兴趣吗？

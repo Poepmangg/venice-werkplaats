@@ -1,0 +1,26 @@
+Opruimrapport — 21 november 2026
+
+Ronde 1: prullenbak en verouderde installatiecaches
+- Volledige prullenbak definitief geleegd na uitdrukkelijke toestemming.
+- 1.406 items uit prullenbak en 8.800 cachebestanden verwijderd.
+- Gemeten vrijgekomen ruimte: 156.29 GB.
+
+Ronde 2: oude setup definitief verwijderd op uitdrukkelijke opdracht
+- Lokale DeepSeek-installatie, inclusief modelbestanden.
+- Volledige ai-persona-map, inclusief ComfyUI en bijbehorende modellen.
+- Bughunt-lab-map met drie virtuele machines.
+- Volledige regiekamer, inclusief broncode, gegevens en gebundelde runtimes.
+- Vijf bijbehorende achtergrondtaken gestopt en hun opstartbestanden verwijderd.
+- De drie bughunt-VM's gestopt en hun registraties verwijderd.
+- Elf bijbehorende snelkoppelingen verwijderd.
+- Geen overgebleven processen met verwijzingen naar de vier verwijderde mappen.
+- Gemeten vrijgekomen ruimte: 388.37 GB.
+
+Totaal gemeten vrijgemaakt: 544.65 GB.
+Nu beschikbare schijfruimte: 831.98 GB.
+Alle vier aangewezen mappen zijn afwezig; geen verwijderfouten.
+Ruimte is gemeten als verschil in beschikbare ruimte op het bestandssysteem.
+
+De overige projecten en onafhankelijke toepassingen zijn niet verwijderd.
+De nieuwe setup met contextmappen, eigen dashboard en dynamische agentteams
+is nog in de ontwerpfase en nog niet geïnstalleerd.

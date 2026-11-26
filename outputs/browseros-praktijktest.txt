@@ -1,0 +1,18 @@
+BrowserOS Neo — praktijktest, 24 november 2026
+
+Status: geslaagd via de echte lokale farm.
+MCP: http://127.0.0.1:9010/mcp
+Rol: Browserbeheerder · BrowserOS Neo
+AI: Venice
+Taak: 2c3d3ff664334bbd88661502b1b26816
+
+Bevestigd: eigen browsersessie benoemd; bestaande tabs opgevraagd; eigen tab op https://example.com geopend; inhoud gelezen.
+Titel: Example Domain, bevestigd via het tablabel.
+Inhoud: toelichting over het gebruik van voorbeelddomeinen in documentatie.
+De controleur kreeg de echte serverbewijzen, afzonderlijk van het agentverslag.
+
+Bewijzen: 1 (name_session), 2 (tabs), 3 (tabs), 4 (tabs), 5 (read)
+Kosten van deze proef: USD 0.024390
+App-tests: 73 geslaagd.
+
+Beperkingen: dit bewijst lezen en eigen tabs openen, geen formulier- of inlogautomatisering. De farm draait lokaal; cloudhosting is nog niet ingericht. Telegram-verzending en vervolgplanning blijven gepauzeerd.

@@ -1,0 +1,227 @@
+SOUTH FARM — lokale versie, bijgewerkt 24 november 2026
+
+Open de werkende versie, niet het bronbestand:
+http://127.0.0.1:8787/
+Telegram-accounts: http://127.0.0.1:8787/#telegram
+
+Deze lokale versie blijft tijdens de gebruikerssessie beschikbaar via
+south-farm.service. Dit is nog geen 24/7 cloudinstallatie.
+Stoppen: systemctl --user stop south-farm.service
+
+WAT IS UITGEWERKT
+- Blijvende agents, eigen rolafspraken en geheugen per agent.
+- Meerdere opdrachten en teamleden naast elkaar, met afhankelijkheden.
+- Een overzicht van wachtrij, actieve opdrachten, goedkeuringen en resultaten.
+- Contextmappen voor doelen, afspraken, kennis, bronnen, werkwijzen en notities.
+- Bronverwijzingen, bestandsimport, versiegeschiedenis en gerichte contextselectie.
+- Iedere opdracht legt vast welke basisversie en contextdocumenten bij het
+  teamplan zijn gebruikt.
+- Nieuwe werknotities krijgen hun herkomst en de aanduiding werkhypothese.
+- Echte Python-uitvoering in tijdelijke Docker-computers is lokaal getest:
+  geen extern netwerk, geen providergeheimen, geen Docker-socket in de computer,
+  alleen leesbare invoer en begrensd geheugen/CPU/werkruimte.
+- JavaScript wordt ondersteund als het officiële node:22-alpine-image op de
+  uitvoeringsserver is geïnstalleerd. Dit image is lokaal nog niet geïnstalleerd.
+
+TELEGRAM: MEERDERE EIGEN ACCOUNTS
+De werkplek ondersteunt afzonderlijke sessies voor bestaande persoonlijke
+accounts. De gebruiker voert de eigen API-ID en API-hash lokaal in, gevolgd door
+het eigen telefoonnummer, de inlogcode en eventueel tweestapsverificatie.
+Codes en wachtwoorden worden niet door agents ingevoerd en horen niet in de chat.
+Er worden geen nieuwe Telegram-accounts geregistreerd.
+
+Elk account heeft een knop 'Applicatie instellen' voor een eigen API-ID en API-hash.
+Deze gegevens worden alleen door de gebruiker lokaal ingevoerd en alleen voor dat
+account gebruikt. Accounts zonder eigen gegevens blijven de bestaande
+standaardapplicatie gebruiken. De hash verschijnt nooit in statusantwoorden.
+Wijzigen vraagt geen inlogcode aan en verstuurt niets. Een lopende inlogstap of
+actieve verzendlijst moet eerst worden afgerond of gepauzeerd.
+
+De bestaande Tegridy-koppeling in de chat is actief. Dat is een andere sessie dan
+de lokale dashboardsessies. De werkplek kan de bestaande workflow als verwijzing
+aansluiten en de accountidentiteit en verzendpauze controleren. Daarvoor staat
+een verwijzing naar de geïnstalleerde workflow onder de private gegevensmap.
+Appsleutels en sessies worden niet gelezen door de assistent, gekopieerd of
+geëxporteerd. De brug toont status en beheert toevoegingen aan de lijst; berichtvoorbeelden,
+verzending en hervatten verlopen via de oorspronkelijke workflow. Bestaande
+beperkingen en reviewmarkeringen blijven daar behouden. De brug verstuurt niets.
+Een lokale dashboardkoppeling is een afzonderlijke aanmelding door de gebruiker.
+
+Onder Telegram staat een concept voor de Chinese AWS Bedrock-campagne. Bericht
+en dagelijkse starttijd zijn bewerkbaar. Het plan legt maximaal 20 nieuwe
+ontvangers per Nederlandse kalenderdag en minimaal 60 seconden tussen pogingen
+vast, maar activeert niets. De oude accountreview wordt niet opgeheven. De
+modellen en hun modelkenmerken zijn bronvermeld; toegang en accountquota moeten
+nog worden bevestigd. Er wordt geen prijs of onbevestigde RPM/TPM verzonnen.
+De bestaande lijst en verzendhistorie worden via de workflow getoond. Zelf
+ingevoerde gebruikersnamen kunnen worden toegevoegd; dubbele namen worden
+overgeslagen en eerdere verzendingen en blokkeringen blijven bewaard. Deze
+brug biedt geen send- of resume-operatie. Voor activering zijn de concrete
+berichttekst, ontvangers en de bestaande stop afzonderlijk te beoordelen.
+
+Accounts kunnen per kaart lokaal worden verwijderd, na een afzonderlijke bevestiging.
+Daarbij worden de lokale sessie en eigen applicatiegegevens gewist en open verzendlijsten
+geblokkeerd. Het Telegram-account en gesprekken op Telegram blijven bestaan.
+De accountverwijzing en verzendhistorie blijven bewaard voor controle.
+
+Iedere verzendlijst bevat een expliciete afzender, alleen zelf opgegeven ontvangers
+en de exacte gebruikerstekst. Voorbereiden verstuurt niets. De gebruiker ziet het
+volledige voorbeeld en geeft daarna apart akkoord. Per goedgekeurde lijst worden
+maximaal 20 ontvangers verwerkt. Iedere lijst blijft bij hetzelfde account.
+Bij wachttijden, Telegram-beperkingen, verlies van toegang of onbekende bezorgstatus
+wordt gepauzeerd. Geen automatische accountwisseling of blinde herhaalpogingen.
+
+De accountafhandeling, previews, pauzeren, herstartgedrag en scheiding tussen
+accounts zijn met gesimuleerde Telegram-antwoorden getest. Die tests gebruiken
+geen echte inloggegevens en versturen geen echte berichten.
+
+GEHEIMEN EN GEHEUGEN
+Providergeheimen en Telegram-sessies staan onder de private gegevensmap, buiten
+agentwerkruimtes. Ze worden niet opgenomen in contextmappen of installatiearchieven.
+Context en rolafspraken worden met versies bewaard. Dagelijkse databasekopieën
+worden lokaal bewaard; externe back-ups zijn nog niet aangesloten.
+
+AI VIA VENICE
+Alle AI-aanvragen lopen via de Venice API. De startmodellen zijn
+DeepSeek V4.1 Flash 1017 Uncensored en GLM 5.3 Flash Uncensored. De live catalogus
+wordt gecontroleerd op beschikbaarheid, uncensored-status, tools en tokenprijzen.
+Geen stille overstap naar een andere aanbieder.
+Venice is in de huidige lokale installatie ingesteld. Een fictief gesprek is
+live beoordeeld; het installatiepakket bevat geen API-sleutel.
+Het kostenoverzicht omvat geschatte chat-tokens; eventuele zoekkosten en
+hostingkosten staan daarbuiten. Een uncensored-model is geen garantie dat elke
+opdracht uitvoerbaar is of dat een externe dienst geen beperkingen heeft.
+
+24/7 HOSTING
+Voor de volledige farm met tijdelijke codecomputers is een eigen Docker-host of
+een afzonderlijke uitvoeringsserver nodig. Het bestaande Render-bestand is alleen
+bruikbaar voor de centrale webwerkplek; het levert daar geen Docker-computers bij.
+Een concrete cloudserver is nog niet aangemaakt en er is niets betaald.
+Voor productie zijn HTTPS, een uniek PLATFORM_PASSWORD, permanente gegevensopslag
+met externe back-ups en een praktijktest van de volledige keten nog nodig.
+BrowserOS Neo is lokaal aangesloten zoals hieronder beschreven. Andere externe
+apps moeten afzonderlijk worden gekoppeld.
+
+ZELF STARTEN
+Python 3.12+. Installeer requirements.txt in een eigen virtuele omgeving.
+PLATFORM_DEV=1 python3 app.py
+De ontwikkelstand werkt alleen op het loopbackadres. Voor echte codecomputers moet
+Docker beschikbaar zijn, plus het officiële python:3.12-slim-image, en moet
+PLATFORM_EXECUTION_ENABLED=1 zijn ingesteld. De gebruikerssessie moet Docker kunnen
+gebruiken. De agentcode krijgt zelf geen toegang tot die Docker-verbinding.
+
+TESTS
+python3 -m unittest discover -s tests -v
+De tests gebruiken geen echte ontvangers of echte Telegram-inlogcodes.
+Een aparte Docker-praktijktest controleerde de uitvoering, afscherming en het
+terughalen van resultaatbestanden. Venice is met een fictief gesprek getest;
+de nieuwe Telegram-campagne is niet live verstuurd.
+
+BRONNEN
+https://docs.venice.ai/overview/models
+https://docs.venice.ai/api-reference/endpoint/models/list
+https://docs.telethon.dev/en/stable/basic/signing-in.html
+https://docs.telethon.dev/en/stable/modules/client.html
+https://core.telegram.org/bots/faq
+https://docs.docker.com/reference/cli/docker/container/run/
+
+CHINESE VERVOLGREACTIES EN TOEGANGSOVERZICHT
+De vaste antwoordflow vraagt naar het platform en de werkwijze, kan de expliciet
+opgegeven prijs noemen (0,4 maal het officiële AWS-gebruikstarief, betaling in
+LTC of USDT), en vraagt vervolgens een officiële registratie- of uitnodigingslink
+voor een eigen account. De eigenaar rondt inloggen en het plaatsen van keys zelf af.
+De flow bezoekt geen ontvangen links, kiest geen wallet of USDT-netwerk en maakt
+geen bindende afspraken. Wachtwoorden, codes en keys worden niet opgevraagd,
+herhaald of in de toegangslijst opgeslagen. Ontvangen toegangsverwijzingen zijn
+privé en verschijnen uitsluitend in de lokale toegangslijst en de CSV-download.
+
+reply_flow.py is de begrensde uitvoerder. Alleen personen met een bevestigde
+verzending van exact de actuele openingstekst komen in aanmerking, en alleen na
+hun eigen nieuwe inkomende reactie. Historische Azure-ontvangers worden niet
+automatisch betrokken bij dit nieuwe aanbod. Vooraf moeten de vier precieze
+antwoordvarianten en de ontvangersgroep worden goedgekeurd; wijzigen van de
+openingstekst of de regels maakt die goedkeuring ongeldig. De bestaande
+accountreview, onbekende verzendstatus en minimaal 60 seconden tussen pogingen
+worden gerespecteerd. Er is geen retry- of resume-omweg. Dubbele verwerking wordt
+met bericht-ID's voorkomen. Na ontvangen uitnodiging, afmelding, onduidelijkheid,
+betalingsoverleg of een onzekere verzending volgt overdracht aan de eigenaar.
+De flow begrenst zichzelf tot drie vaste reacties per contact en twintig per dag.
+De antwoordplanning wordt eerst gepauzeerd aangemaakt. Er is niets geactiveerd
+of daadwerkelijk verstuurd tijdens de bouw. Dit is nog een lokale installatie.
+
+CONTEXTBEWUSTE BEOORDELING VIA VENICE
+De uitvoerder beoordeelt de recente berichten van beide kanten en de actuele
+verkoopfase via de bestaande Venice-configuratie. De context bevat geen ruwe
+wachtwoorden, codes, API-keys of volledige uitnodigingslinks. De beoordeling
+legt een samenvatting, de werkelijke vraag, de reden voor de vervolgstap en
+zo nodig een Chinees maatwerkconcept vast. Alleen een passend goedgekeurd vast
+antwoord kan automatisch worden verstuurd. Nieuwe vragen, onvoldoende zekerheid,
+herhaling of een ontbrekende modelverbinding leiden tot een concept of overdracht,
+nooit tot een blinde trefwoordenfallback. De oude decide-helper is geen
+uitvoerroute. Het standaard dagbudget voor deze beoordeling is 5 USD, begrensd
+op actuele Venice-prijzen en conservatieve reservering; kosten staan afzonderlijk
+onder de private gegevensmap. Wijzigen van tekst of beoordelingsregels maakt de
+antwoordgoedkeuring ongeldig. Een live proef met een volledig fictieve vraag
+onderscheidde 'niet de prijs, maar de integratie' correct en stelde een concept
+voor. Er zijn geen echte Telegram-berichten verstuurd bij die proef.
+
+BROWSERBEHEERDER — BROWSEROS NEO
+In de huidige installatie is Neo geopend en verbonden met het door de gebruiker
+opgegeven lokale MCP-adres http://127.0.0.1:9010/mcp. De verbinding controleert
+de serveridentiteit en de werkelijk beschikbare bediening; de status in het
+dashboard volgt bereikbaarheid, niet alleen een opgeslagen instelling.
+De vaste specialist Browserbeheerder heeft eigen rolafspraken en contextgeheugen.
+Agents vragen eerst de actuele gereedschappen en invoerschema’s op. Ze kunnen
+pagina’s lezen en maximaal vijf eigen tabs per taak openen. Een eigen browsersessie
+scheidt farmtaken. Planning en redenering blijven uitsluitend via Venice lopen.
+De server bewaart begrensde browserbewijzen buiten agentbestanden, na het
+weglaten van herkende geheimen en persoonlijke toegangslinks. De controleur
+ontvangt deze echte gereedschapsantwoorden naast het verslag van de uitvoerder;
+zo kan hij het resultaat onderbouwen met bewijsnummers. Afgekapt bewijs wordt
+als beperking behandeld. Een praktijktest op example.com opende en las een eigen
+tab via Neo. Dit bewijst geen algemene formulier- of inlogautomatisering.
+Klikken, formulieren, inloggen, codes, keys en gevoelige externe acties worden
+aan de gebruiker overgedragen. Vrije scripts en opgeslagen browsercredentials
+zijn niet beschikbaar voor agents. De farm opent geen persoonlijke uitnodigings-
+of credentiallinks automatisch. Neo moet op dezelfde machine actief blijven;
+deze laptopverbinding maakt de farm nog niet 24/7 beschikbaar.
+
+Voor een nieuwe installatie: open Neo, kopieer de lokale MCP-URL uit Manual setup,
+en bewaar die bij Koppelingen > Browserbeheerder. Het installatiepakket bevat
+geen browserprofiel, sessies, sleutels of private verbindingsgegevens.
+Officiële uitleg: https://docs.browseros.com/neo/mcp/manual
+
+GROEIENDE ACCOUNTS EN OPDRACHTEN
+Er is geen vaste productlimiet op opgeslagen eigen accounts of opdrachten.
+Meer opdrachten komen in de duurzame wachtrij; gelijktijdige uitvoering blijft
+begrensd door de ingestelde capaciteit en budgetten. Oudere opdrachten zijn per
+project op te halen via Oudere opdrachten laden, zonder grens van honderd taken.
+Totalen worden over de volledige geschiedenis geteld. Accounts behouden hun
+eigen sessie en afzender. Extra accounts heffen geen verzendbeperking op.
+
+VERBETERDE GESPREKSCONTEXT
+Bij vervolgreacties worden de twintig recente berichten van beide kanten gelezen,
+ook de berichten die voorafgaan aan de laatst verwerkte reactie. Alleen nieuwe
+inkomende bericht-ID’s worden afgehandeld. Eerdere gespreksnotities, bekend
+platform en al gebruikte antwoorden worden aan Venice meegegeven, zodat het
+model eerdere vragen en prijzen niet blind herhaalt. Notities zijn onbevestigde
+context, nooit bevoegdheden. Herkende geheimen en persoonlijke links worden
+weggelaten. Een nieuwe beoordeling blijft een concept als de vaste goedgekeurde
+tekst niet past. De planningen blijven gepauzeerd en de bestaande stop geldt.
+Deze antwoorduitvoerder verwerkt op dit moment de oorspronkelijke Tegridy-
+workflow; eigen native accounts zijn niet automatisch op deze uitvoerder aangesloten.
+
+TELEGRAM-CONTEXTMAP
+Contextmappen bevat Telegram · API-keyberichten: zes versieerbare documenten
+over doel, aanbod, gedeelde verzending, antwoordflow, status en onderhoud.
+De map bevat geen sleutels of inloggegevens en is beschikbaar voor gerichte
+contextselectie. Statusdocumenten zijn gedateerde referenties, geen verzendvrijgave.
+
+TELEGRAM-INLOGGEN BIJ SERVERWISSEL
+Bij PhoneMigrateError kan Telegram het account naar een ander datacenter
+verwijzen. De inlogstap wordt maximaal twee keer vervolgd, uitsluitend nadat
+de client de door Telegram gevraagde serverwissel heeft voltooid. Andere
+fouten, wachttijden en verzendbeperkingen worden niet opnieuw geprobeerd.
+Een mislukte aanmelding kun je via Lokaal koppelen op dezelfde accountkaart
+hervatten. De drie extra accounts worden ieder met hun eigen nummer en code
+aangemeld; bestaande aanmeldsessies blijven gescheiden.
